@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>☕ 英语词汇咖啡馆挑战</title>
+    <style>
+        :root {
+            --coffee-dark: #6F4E37;
+            --coffee-medium: #A67B5B;
+            --coffee-light: #ECB176;
+            --cream-bg: #FED8B1;
+            --white-card: #FFF8EA;
+            --error-color: #E76F51;
+            --success-color: #2A9D8F;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background-color: var(--cream-bg);
+            background-image: radial-gradient(var(--coffee-light) 1px, transparent 1px);
+            background-size: 20px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: var(--coffee-dark);
+        }
+
+        .top-bar-left {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: var(--white-card);
+            padding: 15px 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(111, 78, 55, 0.1);
+            border: 2px dashed var(--coffee-light);
+            font-size: 1.1rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        /* 新增的返回按钮样式 */
+        .back-btn {
+            text-decoration: none;
+            color: var(--coffee-dark);
+            background-color: var(--cream-bg);
+            padding: 8px 15px;
+            border-radius: 10px;
+            border: 2px solid var(--coffee-light);
+            margin-right: 20px;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background-color: var(--coffee-light);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .top-bar-right {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: var(--white-card);
+            padding: 15px 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(111, 78, 55, 0.1);
+            text-align: right;
+            border: 2px dashed var(--coffee-light);
+        }
+
+        .top-bar-right .attempt-info {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .top-bar-right .score-info {
+            font-size: 1.1rem;
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .top-bar-right .rule-info {
+            font-size: 0.85rem;
+            color: var(--error-color);
+            margin-top: 5px;
+        }
+
+        #game-container {
+            background-color: var(--white-card);
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(111, 78, 55, 0.15);
+            width: 90%;
+            max-width: 550px;
+            text-align: center;
+            border: 3px solid var(--coffee-light);
+            margin-top: 80px;
+        }
+
+        #question-word {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--coffee-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        #question-pos {
+            font-size: 1.2rem;
+            color: var(--coffee-medium);
+            margin-bottom: 2rem;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background-color: white;
+            border: 2px solid var(--coffee-light);
+            padding: 18px 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--coffee-dark);
+            transition: all 0.2s;
+            text-align: center;
+            font-family: inherit;
+        }
+
+        .option-btn:hover {
+            background-color: var(--coffee-light);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .option-btn.correct {
+            background-color: var(--success-color);
+            color: white;
+            border-color: var(--success-color);
+        }
+
+        .option-btn.wrong {
+            background-color: var(--error-color);
+            color: white;
+            border-color: var(--error-color);
+            animation: shake 0.4s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        #result-screen {
+            display: none;
+        }
+
+        .input-group {
+            margin: 20px 0;
+        }
+
+        .input-group input {
+            padding: 12px;
+            font-size: 1.1rem;
+            border: 2px solid var(--coffee-light);
+            border-radius: 10px;
+            outline: none;
+            text-align: center;
+        }
+
+        .primary-btn {
+            background-color: var(--coffee-medium);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+
+        .primary-btn:hover {
+            background-color: var(--coffee-dark);
+        }
+
+        .leaderboard {
+            margin-top: 30px;
+            text-align: left;
+            background: rgba(236, 177, 118, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .leaderboard h3 {
+            margin-top: 0;
+            text-align: center;
+            color: var(--coffee-dark);
+            border-bottom: 2px dashed var(--coffee-light);
+            padding-bottom: 10px;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(166, 123, 91, 0.2);
+            font-size: 1.1rem;
+        }
+
+        .leaderboard-item:last-child {
+            border-bottom: none;
+        }
+
+        .rank-1 { color: #D4AF37; font-weight: bold; }
+        .rank-2 { color: #C0C0C0; font-weight: bold; }
+        .rank-3 { color: #CD7F32; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="top-bar-left">
+    <a href="index.html" class="back-btn">⬅️ 返回菜单</a>
+    <span>📝 还剩 <span id="remaining-words" style="color: var(--error-color); font-size: 1.5rem;">0</span> 个单词</span>
+</div>
+
+<div class="top-bar-right">
+    <div class="attempt-info">☕ 第 <span id="attempt-display">1</span> 次挑战</div>
+    <div class="score-info">当前积分: <span id="score-display">100</span></div>
+    <div class="rule-info">(初始分100，答错一题扣5分)</div>
+</div>
+
+<div id="game-container">
+    <div id="quiz-screen">
+        <div id="question-area">
+            <div id="question-word">Loading...</div>
+            <div id="question-pos"></div>
+        </div>
+
+        <div class="options-grid" id="options-container">
+            </div>
+    </div>
+
+    <div id="result-screen">
+        <h2>🎉 挑战完成！</h2>
+        <p style="font-size: 1.2rem;">你的最终得分是：<strong id="final-score" style="color: var(--success-color); font-size: 1.5rem;">0</strong></p>
+
+        <div class="input-group" id="name-input-section">
+            <input type="text" id="student-name" placeholder="请输入你的名字" autocomplete="off">
+            <br>
+            <button class="primary-btn" onclick="saveScore()">保存成绩并查看排名</button>
+        </div>
+
+        <div class="leaderboard" id="leaderboard-section" style="display: none;">
+            <h3>🏆 咖啡馆英雄榜</h3>
+            <div id="leaderboard-list"></div>
+            <button class="primary-btn" style="width: 100%; margin-top: 20px;" onclick="startNewGame()">开始下一次挑战</button>
+            <button class="primary-btn" style="width: 100%; margin-top: 10px; background-color: var(--coffee-light);" onclick="window.location.href='index.html'">⬅️ 返回课程菜单</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const wordList = [
+        { word: "ancient", pos: "adj", def: "古代的，古老的" },
+        { word: "cheap", pos: "adj", def: "便宜的" },
+        { word: "recognize", pos: "v", def: "认出，识别" },
+        { word: "apartment", pos: "n", def: "公寓" },
+        { word: "crowded", pos: "adj", def: "拥挤的" },
+        { word: "rock", pos: "n", def: "岩石" },
+        { word: "area", pos: "n", def: "面积，地区" },
+        { word: "expensive", pos: "adj", def: "昂贵的" },
+        { word: "rural", pos: "adj", def: "乡村的" },
+        { word: "be located", pos: "v", def: "位于" },
+        { word: "field", pos: "n", def: "田野，领域" },
+        { word: "strange", pos: "adj", def: "奇怪的，陌生的" },
+        { word: "bridge", pos: "n", def: "桥" },
+        { word: "lake", pos: "n", def: "湖泊" },
+        { word: "traffic", pos: "n", def: "交通" },
+        { word: "capital", pos: "n", def: "首都" },
+        { word: "modern", pos: "adj", def: "现代的" },
+        { word: "urban", pos: "adj", def: "城市的" },
+        { word: "cave", pos: "n", def: "洞穴" },
+        { word: "popular", pos: "adj", def: "流行的" },
+        { word: "woods", pos: "n", def: "树林" }
+    ];
+
+    let currentIndex = 0;
+    let score = 100;
+    const penalty = 5;
+    let canClick = true;
+    let currentAttempt = 1;
+
+    function initGame() {
+        let savedAttempt = localStorage.getItem('cafeQuizAttempt');
+        if (savedAttempt) {
+            currentAttempt = parseInt(savedAttempt) + 1;
+        }
+        localStorage.setItem('cafeQuizAttempt', currentAttempt);
+
+        document.getElementById('attempt-display').textContent = currentAttempt;
+        document.getElementById('score-display').textContent = score;
+
+        wordList.sort(() => 0.5 - Math.random());
+        currentIndex = 0;
+
+        renderQuestion();
+    }
+
+    function updateRemaining() {
+        const remaining = wordList.length - currentIndex;
+        document.getElementById('remaining-words').textContent = remaining;
+    }
+
+    function getRandomOptions(correctDef) {
+        let allDefs = wordList.map(w => w.def);
+        let wrongDefs = allDefs.filter(d => d !== correctDef);
+        let selectedWrong = wrongDefs.sort(() => 0.5 - Math.random()).slice(0, 3);
+        return [...selectedWrong, correctDef].sort(() => 0.5 - Math.random());
+    }
+
+    function renderQuestion() {
+        updateRemaining();
+
+        if (currentIndex >= wordList.length) {
+            showResult();
+            return;
+        }
+
+        canClick = true;
+        const currentData = wordList[currentIndex];
+        document.getElementById('question-word').textContent = currentData.word;
+        document.getElementById('question-pos').textContent = `(${currentData.pos})`;
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+
+        const options = getRandomOptions(currentData.def);
+        options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.textContent = opt;
+            btn.onclick = () => handleChoice(btn, opt, currentData.def);
+            container.appendChild(btn);
+        });
+    }
+
+    function handleChoice(btn, selected, correct) {
+        if (!canClick) return;
+        canClick = false;
+
+        if (selected === correct) {
+            btn.classList.add('correct');
+        } else {
+            btn.classList.add('wrong');
+            score = Math.max(0, score - penalty);
+            document.getElementById('score-display').textContent = score;
+
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach(b => {
+                if (b.textContent === correct) b.classList.add('correct');
+            });
+        }
+
+        setTimeout(() => {
+            currentIndex++;
+            renderQuestion();
+        }, 1200);
+    }
+
+    function showResult() {
+        document.querySelector('.top-bar-left').style.display = 'none';
+        document.getElementById('quiz-screen').style.display = 'none';
+        document.getElementById('result-screen').style.display = 'block';
+        document.getElementById('final-score').textContent = score;
+        document.getElementById('name-input-section').style.display = 'block';
+        document.getElementById('leaderboard-section').style.display = 'none';
+    }
+
+    function saveScore() {
+        const nameInput = document.getElementById('student-name').value.trim();
+        if (!nameInput) {
+            alert("请输入名字才能保存成绩哦！");
+            return;
+        }
+
+        const newRecord = {
+            name: nameInput,
+            score: score,
+            attempt: currentAttempt,
+            date: new Date().toLocaleDateString()
+        };
+
+        let leaderboard = JSON.parse(localStorage.getItem('cafeLeaderboard')) || [];
+        leaderboard.push(newRecord);
+        leaderboard.sort((a, b) => b.score - a.score);
+        localStorage.setItem('cafeLeaderboard', JSON.stringify(leaderboard));
+
+        displayLeaderboard(leaderboard);
+    }
+
+    function displayLeaderboard(leaderboard) {
+        document.getElementById('name-input-section').style.display = 'none';
+        document.getElementById('leaderboard-section').style.display = 'block';
+
+        const listContainer = document.getElementById('leaderboard-list');
+        listContainer.innerHTML = '';
+
+        const topScores = leaderboard.slice(0, 5);
+
+        topScores.forEach((record, index) => {
+            const item = document.createElement('div');
+            item.className = 'leaderboard-item';
+
+            let rankClass = '';
+            let rankIcon = `${index + 1}.`;
+            if (index === 0) { rankClass = 'rank-1'; rankIcon = '🥇'; }
+            else if (index === 1) { rankClass = 'rank-2'; rankIcon = '🥈'; }
+            else if (index === 2) { rankClass = 'rank-3'; rankIcon = '🥉'; }
+
+            item.innerHTML = `
+                <span class="${rankClass}">${rankIcon} ${record.name} (第${record.attempt}次)</span>
+                <strong>${record.score} 分</strong>
+            `;
+            listContainer.appendChild(item);
+        });
+    }
+
+    function startNewGame() {
+        location.reload();
+    }
+
+    initGame();
+</script>
+
+</body>
+</html>

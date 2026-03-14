@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>☕ 英语词汇咖啡馆 - Unlock L2</title>
+    <style>
+        :root {
+            --coffee-dark: #6F4E37;
+            --coffee-medium: #A67B5B;
+            --coffee-light: #ECB176;
+            --cream-bg: #FED8B1;
+            --white-card: #FFF8EA;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background-color: var(--cream-bg);
+            background-image: radial-gradient(var(--coffee-light) 1px, transparent 1px);
+            background-size: 20px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: var(--coffee-dark);
+            padding: 2rem 0;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            background-color: var(--white-card);
+            padding: 20px 40px;
+            border-radius: 20px;
+            border: 3px dashed var(--coffee-light);
+            box-shadow: 0 8px 20px rgba(111, 78, 55, 0.1);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            color: var(--coffee-dark);
+        }
+
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2rem;
+            color: var(--coffee-medium);
+            font-weight: bold;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            width: 90%;
+            max-width: 900px;
+        }
+
+        .unit-card {
+            background-color: var(--white-card);
+            border: 3px solid var(--coffee-light);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--coffee-dark);
+            transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+            box-shadow: 0 5px 15px rgba(111, 78, 55, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .unit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(111, 78, 55, 0.15);
+            background-color: #fffaf0;
+            border-color: var(--coffee-medium);
+        }
+
+        .unit-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .unit-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .unit-desc {
+            font-size: 1rem;
+            color: var(--coffee-medium);
+        }
+
+        .locked-card {
+            opacity: 0.6;
+            cursor: not-allowed;
+            border-color: #ccc;
+        }
+
+        .locked-card:hover {
+            transform: none;
+            box-shadow: 0 5px 15px rgba(111, 78, 55, 0.08);
+            background-color: var(--white-card);
+            border-color: #ccc;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>☕ 英语词汇咖啡馆</h1>
+        <p>Cambridge Unlock Level 2</p>
+    </div>
+
+    <div class="menu-grid">
+        <a href="unit1.html" class="unit-card">
+            <div class="unit-icon">🗺️</div>
+            <div class="unit-title">Unit 1</div>
+            <div class="unit-desc">Places (地点与位置)</div>
+        </a>
+
+        <a href="#" class="unit-card locked-card">
+            <div class="unit-icon">🔒</div>
+            <div class="unit-title">Unit 2</div>
+            <div class="unit-desc">即将开启 (Coming Soon)</div>
+        </a>
+
+        <a href="#" class="unit-card locked-card">
+            <div class="unit-icon">🔒</div>
+            <div class="unit-title">Unit 3</div>
+            <div class="unit-desc">即将开启 (Coming Soon)</div>
+        </a>
+
+        <a href="#" class="unit-card locked-card">
+            <div class="unit-icon">🔒</div>
+            <div class="unit-title">Unit 4</div>
+            <div class="unit-desc">即将开启 (Coming Soon)</div>
+        </a>
+    </div>
+
+</body>
+</html>
